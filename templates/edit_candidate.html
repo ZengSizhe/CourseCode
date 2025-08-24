@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>编辑候选人 - 隐私保护投票系统</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            background-color: #165DFF;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header a {
+            color: white;
+            text-decoration: none;
+        }
+        .container {
+            max-width: 600px;
+            margin: 2rem auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #165DFF;
+            padding-bottom: 0.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .current-photo {
+            margin: 1rem 0;
+            max-width: 200px;
+            border-radius: 4px;
+        }
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        button {
+            padding: 0.6rem 1.2rem;
+            background-color: #165DFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0E42D2;
+        }
+        .back-link {
+            padding: 0.6rem 1.2rem;
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .back-link:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h3>隐私保护投票系统 - 编辑候选人</h3>
+        <a href="/logout">退出登录</a>
+    </div>
+    <div class="container">
+        <h2>编辑候选人信息</h2>
+        <form method="post" action="/admin/edit_candidate/{{ candidate.id }}" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="name">候选人姓名</label>
+                <input type="text" id="name" name="name" value="{{ candidate.name }}" required>
+            </div>
+            <div class="form-group">
+                <label for="bio">候选人简介</label>
+                <textarea id="bio" name="bio" placeholder="请输入候选人简介...">{{ candidate.bio or '' }}</textarea>
+            </div>
+            <div class="form-group">
+                <label>当前照片</label>
+                {% if candidate.photo %}
+                <img src="{{ url_for('static', filename='candidate_photos/' + candidate.photo) }}"
+                     class="current-photo" alt="{{ candidate.name }}">
+                {% else %}
+                <p>未上传照片</p>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                <label for="photo">更换照片</label>
+                <input type="file" id="photo" name="photo" accept="image/*">
+                <p style="margin-top: 0.5rem; color: #666; font-size: 0.9rem;">
+                    支持格式: png, jpg, jpeg, gif (不更换请留空)
+                </p>
+            </div>
+            <div class="actions">
+                <button type="submit">保存修改</button>
+                <a href="/admin/dashboard" class="back-link">返回</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
